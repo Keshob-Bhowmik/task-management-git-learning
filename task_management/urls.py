@@ -16,6 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from debug_toolbar.toolbar import debug_toolbar_urls
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -23,4 +24,4 @@ urlpatterns = [
     # path('', Home),  # This sets the Home view as the default page when visiting the root URL.
     # path('Contact/', Contact),
     path('tasks/', include("tasks.urls"))
-]
+]+ debug_toolbar_urls()

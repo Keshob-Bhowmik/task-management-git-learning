@@ -38,3 +38,10 @@ def create_task(request):
         # return HttpResponse("task added successfully")
 
     return render(request, "create_task.html", context)
+
+def view_task(request):
+    #retrive all the tasks
+    tasks = Task.objects.all()
+    #retrive specific task
+    task3 = Task.objects.get(id=21)
+    return render(request, "show_task.html", {"tasks": tasks, "task3": task3})
