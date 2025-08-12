@@ -11,74 +11,39 @@
       <h3>CREATED AT</h3>
     </div>
 
-    <div class="task-right-down grid grid-cols-4 gap-4 items-center text-sm border-b border-gray-100 p-4">
+    {% for task in tasks %}
+      <div class="task-right-down grid grid-cols-4 gap-4 items-center text-sm border-b border-gray-100 p-4">
       <div class="flex items-center gap-2">
         <div class="w-2 h-2 bg-green-500 rounded-full"></div>
-        <span class="font-medium text-xs">Test Low Task</span>
+        <span class="font-medium text-xs">{{task.tilte}}</span>
+        <a href="{% url 'update-task' task.id %}" class="bg-blue-700 text-white px-2 rounded-md py-1 text-[10px]">Edit</a>
+        <form action="{% url 'delete-task' task.id %}" method='POST'>
+          {% csrf_token %}
+          <button type='submit'  class="bg-rose-700 text-white px-2 rounded-md py-1 text-[10px]">Delete</button>
+        </form>
       </div>
 
 
       <div>
         <p class="text-xs font-semibold text-gray-500 bg-blue-100 px-2 py-0.5 rounded inline-block">
-          Low
+          {{task.details.get_priority_display}}
         </p>
       </div>
 
       <div class="flex -space-x-2">
-        <div class="h-6 w-6 bg-blue-500 text-white text-[12px] flex items-center justify-center rounded-full">CA</div>
-        <div class="h-6 w-6 bg-green-400 text-white text-[12px] flex items-center justify-center rounded-full">JS</div>
-        <div class="h-6 w-6 bg-yellow-500 text-white text-[12px] flex items-center justify-center rounded-full">B</div>
+        {% for emp in task.assigned_to.all %}
+          <div class="h-6 w-6 bg-blue-500 text-white text-[12px] flex items-center justify-center rounded-full">
+            {{emp.name|slice:':2'}}
+          </div>
+        {% endfor %}
+        
       </div>
 
       <div>
-        <p class="text-xs text-gray-400 font-semibold">9 months ago</p>
+        <p class="text-xs text-gray-400 font-semibold">{{task.created_at|timesince}}</p>
       </div>
     </div>
-    <div class="task-right-down grid grid-cols-4 gap-4 items-center text-sm mt-2 mb-2 border-b border-gray-100 p-4">
-      <div class="flex items-center gap-2">
-        <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
-        <span class="text-xs font-medium">Test Task</span>
-      </div>
-
-
-      <div>
-        <p class="text-xs font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded inline-block">
-          Normal
-        </p>
-      </div>
-
-      <div class="flex -space-x-2">
-        <div class="h-6 w-6 bg-red-500 text-white text-[12px] flex items-center justify-center rounded-full">AJ</div>
-        <div class="h-6 w-6 bg-purple-600 text-white text-[12px] flex items-center justify-center rounded-full">EV</div>
-        <div class="h-6 w-6 bg-yellow-500 text-white text-[12px] flex items-center justify-center rounded-full">B</div>
-      </div>
-
-      <div>
-        <p class="text-xs text-gray-400 font-semibold">9 months ago</p>
-      </div>
-    </div>
-    <div class="task-right-down grid grid-cols-4 gap-4 items-center text-sm border-b border-gray-100 p-4">
-      <div class="flex items-center gap-2">
-        <div class="w-2 h-2 bg-red-500 rounded-full"></div>
-        <span class="text-xs font-medium">Test Task</span>
-      </div>
-
-
-      <div>
-        <p class="text-xs font-semibold text-red-500 bg-red-200 px-2 py-0.5 rounded inline-block">
-          High
-        </p>
-      </div>
-
-      <div class="flex -space-x-2">
-        <div class="h-6 w-6 bg-blue-500 text-white text-[12px] flex items-center justify-center rounded-full">CA</div>
-        <div class="h-6 w-6 bg-green-400 text-white text-[12px] flex items-center justify-center rounded-full">JS</div>
-        <div class="h-6 w-6 bg-red-500 text-white text-[12px] flex items-center justify-center rounded-full">AJ</div>
-        <div class="h-6 w-6 bg-yellow-500 text-white text-[12px] flex items-center justify-center rounded-full">B</div>
-      </div>
-
-      <div>
-        <p class="text-xs text-gray-400 font-semibold">9 months ago</p>
-      </div>
-    </div>
+    {% endfor %}
+    
+    
     {% endblock tasks %}

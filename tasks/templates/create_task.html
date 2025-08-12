@@ -18,13 +18,16 @@
     <div class="w-1/2 mx-auto">
         {% comment %} <input type="text" class="w-full bg-red-500"> {% endcomment %}
         <div>
-        {% if message %}
-        <p>{{message}}</p>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="px-2 py-1 {% if message.tags == 'success' %}bg-green-400{% endif %}">{{message}}</div>
+            {% endfor %}
         {% endif %}
     </div>
     <form method="POST">
         {% csrf_token %}
-        {{form.as_p}}
+        {{task_form}}
+        {{task_details_form}}
         <button type="submit" class="px-3 mt-2 bg-purple-400 rounded-md">Submit</button>
     </form>
     </div>

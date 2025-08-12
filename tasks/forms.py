@@ -1,5 +1,5 @@
 from django import forms
-from tasks.models import Task
+from tasks.models import Task, Task_details
 #Django Form
 class TaskForm(forms.Form):
     title = forms.CharField(max_length=250)
@@ -19,10 +19,13 @@ class TaskForm(forms.Form):
 
 
 class StyledForMixin:
-    default_classes ="w-full border-blue-500  border-2 bg-blue-100"
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.applyed_style_widgets()
+    default_classes ="w-full  border-2"
 
     def applyed_style_widgets(self):
-        for filed_name, field in self.fields.items():
+        for field_name, field in self.fields.items():
             if isinstance(field.widget, forms.TextInput):
                 field.widget.attrs.update({
                     'class' : self.default_classes,
@@ -43,6 +46,20 @@ class StyledForMixin:
                     'class' : "border-blue-500  border-2 bg-blue-100",
                     'placeholder' : f"enter {field.label.lower()}"
                 })
+            elif isinstance(field.widget, forms.EmailInput):
+                field.widget.attrs.update({
+                    'class' : "border-2",
+                    'placeholder' : f"enter {field.label.lower()}"
+                })
+            elif isinstance(field.widget, forms.PasswordInput):
+                placeholder_text = "Enter your password"
+                if field_name.lower() == "confirm_password":
+                    placeholder_text = "Retype your password"
+                field.widget.attrs.update({
+                    'class': "border-2",
+                    'placeholder': placeholder_text
+                })
+
 
 #Django Model Form
 class TaskModelForm(StyledForMixin,forms.ModelForm):
@@ -73,3 +90,8 @@ class TaskModelForm(StyledForMixin,forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.applyed_style_widgets()
+
+class TaskDetailModelForm(StyledForMixin,forms.ModelForm):
+    class Meta:
+        model = Task_details
+        fields = ['priority','notes']

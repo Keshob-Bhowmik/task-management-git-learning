@@ -51,12 +51,14 @@
       </header>
 
       <div class="task1 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div
-          class="task-card p-4 rounded-xl bg-white flex justify-between items-center"
-        >
+
+        {% comment %} all task {% endcomment %}
+         <a href="{% url 'manager-dashboard' %}?type=Total">
+           <div
+          class="task-card p-4 rounded-xl bg-white flex justify-between items-center">
           <div class="task-card-left">
             <h3 class="text-gray-400 font-medium text-sm">TOTAL TASK</h3>
-            <h1 class="font-bold text-xl mt-2">3</h1>
+            <h1 class="font-bold text-xl mt-2">{{counts.total_task}}</h1>
             <h3 class="text-gray-400 font-medium text-sm">11 last month</h3>
           </div>
           <div
@@ -78,14 +80,23 @@
             </svg>
           </div>
         </div>
-        <div
-          class="task-card p-4 rounded-xl bg-white flex justify-between items-center"
-        >
+         </a>
+       
+        {% comment %} completed task {% endcomment %}
+         <a href="{% url 'manager-dashboard' %}?type=completed">
+            <div
+          class="task-card p-4 rounded-xl bg-white flex justify-between items-center">
+        
+
+         
           <div class="task-card-left">
             <h3 class="text-gray-400 font-medium text-sm">COMPLETED TASK</h3>
-            <h1 class="font-bold text-xl mt-2">1</h1>
+            <h1 class="font-bold text-xl mt-2">{{counts.completed_task}}</h1>
             <h3 class="text-gray-400 font-medium text-sm">11 last month</h3>
           </div>
+
+
+
           <div
             class="task-card-right border-2 border-green-200 w-10 h-10 rounded-full flex items-center bg-green-200 text-green-500"
           >
@@ -105,12 +116,18 @@
             </svg>
           </div>
         </div>
-        <div
-          class="task-card p-4 rounded-xl bg-white flex justify-between items-center"
-        >
+         </a>
+        
+
+
+         {% comment %} task in progress {% endcomment %}
+
+         <a href="{% url 'manager-dashboard' %}?type=IN_PROGRESS">
+            <div
+          class="task-card p-4 rounded-xl bg-white flex justify-between items-center">
           <div class="task-card-left">
             <h3 class="text-gray-400 font-medium text-sm">TASK IN PROGRESS</h3>
-            <h1 class="font-bold text-xl mt-2">1</h1>
+            <h1 class="font-bold text-xl mt-2">{{counts.in_progress_task}}</h1>
             <h3 class="text-gray-400 font-medium text-sm">11 last month</h3>
           </div>
           <div
@@ -132,12 +149,16 @@
             </svg>
           </div>
         </div>
-        <div
-          class="task-card p-4 rounded-xl bg-white flex justify-between items-center"
-        >
+
+         </a>
+
+        {% comment %} pending-todos {% endcomment %}
+         <a href="{% url 'manager-dashboard' %}?type=PENDING">
+          <div
+          class="task-card p-4 rounded-xl bg-white flex justify-between items-center">
           <div class="task-card-left">
             <h3 class="text-gray-400 font-medium text-sm">TODOS</h3>
-            <h1 class="font-bold text-xl mt-2">1</h1>
+            <h1 class="font-bold text-xl mt-2">{{counts.pending_task}}</h1>
             <h3 class="text-gray-400 font-medium text-sm">11 last month</h3>
           </div>
           <div
@@ -159,10 +180,16 @@
             </svg>
           </div>
         </div>
+         </a>
+        
       </div>
 
   
-
+{% if messages %}
+            {% for message in messages %}
+                <div class="px-2 py-1 {% if message.tags == 'success' %}bg-green-400{% endif %}">{{message}}</div>
+            {% endfor %}
+        {% endif %}
       {% block tasks %}
       
       {% endblock tasks %}

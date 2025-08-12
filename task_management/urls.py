@@ -17,11 +17,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from debug_toolbar.toolbar import debug_toolbar_urls
-
+from core.views import home
 urlpatterns = [
     path('admin/', admin.site.urls),
     # path('Home/', Home)  # This maps the URL '/Home/' to the Home view.
     # path('', Home),  # This sets the Home view as the default page when visiting the root URL.
     # path('Contact/', Contact),
-    path('tasks/', include("tasks.urls"))
+    path('tasks/', include("tasks.urls")),
+    path('users/', include("users.urls")),
+    path('', home, name='home')
 ]+ debug_toolbar_urls()
