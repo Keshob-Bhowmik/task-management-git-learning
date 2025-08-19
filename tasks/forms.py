@@ -51,12 +51,17 @@ class StyledForMixin:
                     'class' : "border-2",
                     'placeholder' : f"enter {field.label.lower()}"
                 })
+            elif isinstance(field.widget, forms.Select):
+                field.widget.attrs.update({
+                    'class' : "border-2 w-full",
+                    
+                })
             elif isinstance(field.widget, forms.PasswordInput):
                 placeholder_text = "Enter your password"
                 if field_name.lower() == "confirm_password":
                     placeholder_text = "Retype your password"
                 field.widget.attrs.update({
-                    'class': "border-2",
+                    'class': "border-2 w-full",
                     'placeholder': placeholder_text
                 })
 
@@ -94,4 +99,4 @@ class TaskModelForm(StyledForMixin,forms.ModelForm):
 class TaskDetailModelForm(StyledForMixin,forms.ModelForm):
     class Meta:
         model = Task_details
-        fields = ['priority','notes']
+        fields = ['priority','notes', 'asset']

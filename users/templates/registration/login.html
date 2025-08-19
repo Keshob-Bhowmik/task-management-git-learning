@@ -1,16 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="w-1/2 mx-auto m-9">
+    
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{message}}</p>
+        {% endfor %}
+    {% endif %}
     <form action="" method="POST">
         {% csrf_token %}
-        <input type="text" placeholder="username" name="username">
-        <input type="password" placeholder="password" name="password">
-        <button>Sign In</button>
+        {{form.as_p}}
+        <button class="bg-indigo-400 px-3 py-1 font-semibold mt-2 rounded-sm text-white">Sign In</button>
     </form>
-</body>
-</html>
+</div>
+{% endblock content %}
